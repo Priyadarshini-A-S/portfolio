@@ -1,134 +1,148 @@
+import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Download, ArrowRight, Sparkles } from 'lucide-react'
+import { Download, ArrowRight, ArrowDown, Sparkles } from 'lucide-react'
+import { STATS } from '../data'
+import { Blob, BouncyText, CountUp, Magnetic, Sticker } from '../components/Interactive'
+import { openSummary } from '../components/RecruiterSummary'
 
-const TECH_TAGS = ['Python', 'React', 'AI/ML', 'NLP', 'Node.js', 'PyTorch', 'LLMs', 'Django', 'AWS']
+const rise = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } } }
 
-const floatVariants = {
-  animate: (i) => ({
-    y: [0, -12, 0],
-    opacity: [0.4, 0.8, 0.4],
-    transition: { duration: 3 + i * 0.5, repeat: Infinity, ease: 'easeInOut', delay: i * 0.3 },
-  }),
+function useIstTime() {
+  const fmt = () => new Intl.DateTimeFormat('en-IN', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: 'Asia/Kolkata' }).format(new Date())
+  const [t, setT] = useState(fmt)
+  useEffect(() => {
+    const id = setInterval(() => setT(fmt()), 30000)
+    return () => clearInterval(id)
+  }, [])
+  return t
 }
 
 export default function Landing({ onExplore }) {
+  const time = useIstTime()
   return (
-    <div className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[#0d1f2d] dot-grid">
-      {/* Ambient blobs */}
-      <div className="absolute top-1/4 left-1/6 w-[500px] h-[500px] bg-[#57CC99]/6 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/6 w-[400px] h-[400px] bg-[#38A3A5]/8 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#22577A]/5 rounded-full blur-[140px] pointer-events-none" />
-
-      {/* Floating tech tags */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        {TECH_TAGS.map((tag, i) => (
-          <motion.div
-            key={tag}
-            custom={i}
-            variants={floatVariants}
-            animate="animate"
-            className="absolute glass-dark rounded-full px-3 py-1 text-[10px] font-semibold text-[#57CC99]/60 border border-[#57CC99]/10"
-            style={{
-              left: `${8 + (i * 11) % 84}%`,
-              top: `${10 + (i * 17) % 75}%`,
-            }}
-          >
-            {tag}
-          </motion.div>
-        ))}
-      </div>
-
-      <div className="relative z-10 max-w-5xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
-        {/* Text side */}
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.12 } } }}
-          className="text-left"
-        >
-          <motion.div
-            variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
-            className="inline-flex items-center gap-2 glass-dark rounded-full px-4 py-1.5 mb-6 border border-[#57CC99]/20"
-          >
-            <Sparkles size={13} className="text-[#57CC99]" />
-            <span className="text-[#80ED99] text-xs font-semibold tracking-wide">AI Enthusiast • Software Developer • Research Intern</span>
-          </motion.div>
-
-          <motion.h1
-            variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0, transition: { duration: 0.7 } } }}
-            className="text-4xl md:text-5xl lg:text-6xl font-black leading-[1.1] mb-5"
-          >
-            <span className="text-white">Transforming Ideas into</span>{' '}
-            <span className="gradient-text">Intelligent Digital Solutions</span>
-          </motion.h1>
-
-          <motion.p
-            variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
-            className="text-[#80ED99]/60 text-base leading-relaxed mb-8 max-w-lg"
-          >
-            Building scalable applications, exploring Generative AI, and shaping solutions that create meaningful impact.
-          </motion.p>
-
-          <motion.div
-            variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } }}
-            className="flex flex-wrap gap-3"
-          >
-            <button onClick={onExplore} className="btn-primary text-sm">
-              Explore Portfolio <ArrowRight size={16} />
-            </button>
-            <a href="/resume.pdf" download className="btn-outline text-sm">
-              <Download size={15} /> Download Resume
-            </a>
-          </motion.div>
+    <div className="min-h-screen bg-mocha p-2.5 md:p-4 flex flex-col gap-2.5 md:gap-4">
+      {/* Main hero panel */}
+      <motion.section
+        initial="hidden"
+        animate="visible"
+        variants={{ hidden: {}, visible: { transition: { staggerChildren: 0.1 } } }}
+        className="panel grain relative bg-espresso text-cream px-5 pt-6 pb-8 md:px-12 md:pt-8 md:pb-12 flex flex-col justify-between min-h-[78vh] overflow-hidden"
+      >
+        <Blob color="bg-mocha/35" className="w-[520px] h-[520px] -top-48 -right-40 blur-3xl" />
+        <Blob color="bg-blush/10" className="w-[380px] h-[380px] -bottom-40 left-1/3 blur-3xl" delay={-8} />
+        <motion.div variants={rise} className="relative z-10 flex flex-wrap items-center justify-between gap-3 label text-cream/60">
+          <span className="display text-xl md:text-2xl normal-case tracking-normal text-butter">pas<span className="text-blush">.</span></span>
+          <span>Coimbatore, IN · {time}</span>
+          <span className="hidden sm:inline">B.E. CSE · 2024 – 2028</span>
         </motion.div>
 
-        {/* Photo side */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.8, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-          className="flex justify-center"
-        >
-          <div className="relative">
-            <div className="absolute -inset-3 rounded-3xl bg-gradient-to-br from-[#57CC99]/30 via-[#38A3A5]/20 to-[#22577A]/30 blur-2xl" />
-            <div className="relative rounded-3xl overflow-hidden border border-[#57CC99]/20 shadow-2xl">
-              <img
-                src="/photo1.jpg"
-                alt="Priyadarshini A S"
-                className="w-72 h-80 md:w-80 md:h-96 object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0d1f2d]/40 to-transparent" />
-            </div>
-            {/* Name card */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
-              className="absolute -bottom-5 left-1/2 -translate-x-1/2 glass-dark rounded-2xl px-5 py-3 text-center border border-[#57CC99]/20 whitespace-nowrap"
+        <div className="relative z-10 mt-10 md:mt-0">
+          <motion.div
+            variants={rise}
+            className="hidden md:block absolute right-0 top-1/2 -translate-y-1/2 w-44 h-44 lg:w-56 lg:h-56"
+            aria-hidden="true"
+          >
+            <motion.svg
+              viewBox="0 0 200 200"
+              className="w-full h-full text-sage"
+              animate={{ rotate: 360 }}
+              transition={{ repeat: Infinity, duration: 24, ease: 'linear' }}
             >
-              <p className="text-white font-bold text-sm">Priyadarshini A S</p>
-              <p className="text-[#57CC99] text-xs mt-0.5">CSE @ Sri Eshwar College</p>
-            </motion.div>
+              <defs>
+                <path id="badge-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
+              </defs>
+              <text className="label" style={{ fontSize: 13.5, letterSpacing: '0.18em' }} fill="currentColor">
+                <textPath href="#badge-circle">open to ai/ml internships ✺ open to research ✺ </textPath>
+              </text>
+            </motion.svg>
+            <span className="absolute inset-0 m-auto w-16 h-16 lg:w-20 lg:h-20 rounded-full bg-blush text-espresso flex items-center justify-center display text-lg lg:text-xl">ai</span>
+          </motion.div>
+          <motion.p variants={rise} className="label text-sage mb-4 md:mb-6">Aspiring AI Engineer · ML Research Intern</motion.p>
+          <motion.h1 variants={rise} className="display text-butter lowercase text-[15vw] md:text-[11.5vw] xl:text-[10rem] leading-[0.85]">
+            <BouncyText text="priya" /><BouncyText text="darshini" />
+          </motion.h1>
+        </div>
+
+        <div className="relative z-10 mt-10 grid md:grid-cols-[1.4fr_1fr] gap-8 items-end">
+          <motion.p variants={rise} className="font-display font-semibold text-lg md:text-2xl leading-snug lowercase text-cream max-w-2xl">
+            engineering intelligent systems that ship: federated learning for predictive maintenance, speech pipelines for low-resource indian languages, and llm-powered automation.
+          </motion.p>
+          <motion.div variants={rise} className="flex flex-wrap gap-3 md:justify-end">
+            <Magnetic>
+              <button onClick={onExplore} className="btn-primary btn-lg">
+                explore portfolio <ArrowRight size={19} />
+              </button>
+            </Magnetic>
+            <Magnetic>
+              <a href="/resume.pdf" download className="btn-outline btn-lg text-butter">
+                <Download size={18} /> resume
+              </a>
+            </Magnetic>
+            <button onClick={openSummary} className="w-full md:w-auto label flex items-center gap-2 text-sage hover:text-butter transition-colors md:justify-end pt-1">
+              <Sparkles size={14} /> hiring? 30-second summary
+            </button>
+          </motion.div>
+        </div>
+      </motion.section>
+
+      {/* Bento row */}
+      <div className="grid md:grid-cols-[0.9fr_1.3fr_1fr] gap-2.5 md:gap-4">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.35, duration: 0.7 }}
+          className="panel relative min-h-[360px] bg-blush overflow-hidden flex flex-col justify-end"
+        >
+          <Blob color="bg-butter" className="w-72 h-72 top-6 left-1/2 -translate-x-1/2" />
+          <Blob color="bg-sage/70" className="w-40 h-40 bottom-10 -right-10" delay={-5} />
+          <Sticker src="/photo1-sticker.png" alt="Priyadarshini A S" className="relative z-10 w-[74%] max-w-[280px] mx-auto mt-6" rotate={-3} />
+          <div className="relative z-20 px-4 pb-4 -mt-10">
+            <div className="inline-block rounded-2xl bg-espresso text-cream px-4 py-3 rotate-[-2deg] shadow-lg">
+              <p className="display text-butter text-base lowercase">priyadarshini a s</p>
+              <p className="label text-cream/60 mt-1 text-[10px]">Sri Eshwar College of Engineering</p>
+            </div>
           </div>
         </motion.div>
-      </div>
 
-      {/* Scroll indicator */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2 }}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1"
-      >
         <motion.div
-          animate={{ y: [0, 8, 0] }}
-          transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
-          className="w-5 h-8 rounded-full border border-[#57CC99]/30 flex items-start justify-center pt-1.5"
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.45, duration: 0.7 }}
+          className="panel grain relative overflow-hidden bg-butter text-espresso p-6 md:p-8"
         >
-          <div className="w-1 h-2 rounded-full bg-[#57CC99]/60" />
+          <Blob color="bg-cream/80" className="w-64 h-64 -bottom-24 -right-16" />
+          <p className="label opacity-60 relative z-10">by the numbers</p>
+          <dl className="relative z-10 mt-6 grid grid-cols-2 gap-x-6 gap-y-7">
+            {STATS.map(({ value, label }) => (
+              <div key={label}>
+                <dt className="sr-only">{label}</dt>
+                <dd className="display text-4xl md:text-5xl"><CountUp value={value} /></dd>
+                <p className="mt-2 text-sm font-semibold opacity-70 leading-snug">{label}</p>
+              </div>
+            ))}
+          </dl>
         </motion.div>
-        <span className="text-[#57CC99]/30 text-[10px] tracking-widest uppercase">Scroll</span>
-      </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.55, duration: 0.7 }}
+          className="panel grain relative overflow-hidden bg-sage text-espresso p-6 md:p-8 flex flex-col justify-between gap-8"
+        >
+          <Blob color="bg-butter/60" className="w-56 h-56 -top-20 -right-20" delay={-3} />
+          <div className="relative z-10">
+            <p className="label opacity-60">currently</p>
+            <ul className="mt-5 space-y-3 text-base font-semibold leading-snug">
+              <li>ML research on Indic text-to-speech, NIT Calicut</li>
+              <li>Federated learning paper, cleared NICEDT-2027 screening</li>
+              <li>Open to AI/ML engineering internships</li>
+            </ul>
+          </div>
+          <button onClick={onExplore} className="relative z-10 self-start flex items-center gap-2 label text-espresso hover:opacity-70 transition-opacity">
+            scroll the work <ArrowDown size={14} />
+          </button>
+        </motion.div>
+      </div>
     </div>
   )
 }

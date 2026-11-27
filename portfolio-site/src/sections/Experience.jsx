@@ -1,64 +1,53 @@
 import { motion } from 'framer-motion'
 import { SectionWrapper, SectionTitle, fadeUp } from '../components/motion'
+import { useState } from 'react'
 import { EXPERIENCE } from '../data'
-import { Briefcase, FlaskConical, GraduationCap, Calendar, MapPin, CheckCircle2 } from 'lucide-react'
+import { CertModal } from './Certifications'
+import { FileCheck2 } from 'lucide-react'
 
-const typeIcon = { Internship: Briefcase, Research: FlaskConical, Academic: GraduationCap }
-const typeColor = {
-  Internship: 'bg-[#57CC99]/15 text-[#57CC99] border-[#57CC99]/25',
-  Research: 'bg-[#38A3A5]/15 text-[#38A3A5] border-[#38A3A5]/25',
-  Academic: 'bg-[#22577A]/30 text-[#80ED99] border-[#22577A]/40',
-}
+const typeTone = { Research: 'bg-sage', Internship: 'bg-butter', Academic: 'bg-blush' }
 
 export default function Experience() {
+  const [proof, setProof] = useState(null)
   return (
-    <SectionWrapper id="experience">
-      <SectionTitle>Experience</SectionTitle>
-      <div className="relative max-w-3xl mx-auto">
-        <div className="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-[#57CC99]/50 via-[#38A3A5]/30 to-transparent" />
-        {EXPERIENCE.map((exp, i) => {
-          const Icon = typeIcon[exp.type] || Briefcase
-          return (
-            <motion.div key={exp.id} variants={fadeUp} custom={i} className="relative pl-16 mb-10 last:mb-0">
-              <div className="absolute left-4 top-5 w-4 h-4 rounded-full bg-gradient-to-br from-[#57CC99] to-[#38A3A5] ring-4 ring-[#0d1f2d] shadow-lg shadow-[#57CC99]/20" />
-              <motion.div whileHover={{ y: -3 }} className="glass rounded-2xl p-6 card-hover">
-                <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
-                  <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#57CC99]/10 flex items-center justify-center shrink-0 mt-0.5">
-                      <Icon size={18} className="text-[#57CC99]" />
-                    </div>
-                    <div>
-                      <h3 className="text-white font-bold text-base leading-snug">{exp.role}</h3>
-                      <p className="text-[#57CC99] font-semibold text-sm mt-0.5">{exp.company}</p>
-                    </div>
-                  </div>
-                  <span className={`px-3 py-1 text-xs font-semibold rounded-full border ${typeColor[exp.type]}`}>
-                    {exp.type}
-                  </span>
-                </div>
-                <div className="flex items-center gap-1.5 text-[#80ED99]/50 text-xs mb-4 ml-13">
-                  <Calendar size={11} /> {exp.duration}
-                </div>
-                <p className="text-[#C7F9CC]/70 text-sm leading-relaxed mb-4">{exp.description}</p>
-                <ul className="space-y-1.5 mb-4">
-                  {exp.highlights.map(h => (
-                    <li key={h} className="flex items-start gap-2 text-[#80ED99]/60 text-xs">
-                      <CheckCircle2 size={13} className="text-[#57CC99] shrink-0 mt-0.5" /> {h}
-                    </li>
-                  ))}
-                </ul>
-                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#57CC99]/10">
-                  {exp.skills.map(s => (
-                    <span key={s} className="px-2 py-0.5 text-[10px] font-semibold rounded-full bg-[#38A3A5]/15 text-[#80ED99] border border-[#38A3A5]/20">
-                      {s}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            </motion.div>
-          )
-        })}
+    <SectionWrapper id="experience" tone="cream">
+      <SectionTitle eyebrow="03 — experience" sub="Research and industry work in applied AI.">experience</SectionTitle>
+      <div className="border-t border-espresso/15">
+        {EXPERIENCE.map((exp, i) => (
+          <motion.article key={exp.id} variants={fadeUp} custom={i} whileHover={{ x: 8 }} transition={{ type: 'spring', stiffness: 300, damping: 24 }} className="grid lg:grid-cols-[220px_1fr] gap-4 lg:gap-10 py-10 border-b border-espresso/15">
+            <div className="flex lg:flex-col gap-3 lg:gap-4 items-start flex-wrap">
+              <p className="label opacity-60">{exp.duration}</p>
+              <span className={`chip ${typeTone[exp.type] || 'bg-butter'}`}>{exp.type}</span>
+              {exp.certificate && (
+                <button
+                  onClick={() => setProof(exp)}
+                  className="group inline-flex items-center gap-2 rounded-full bg-espresso text-butter pl-3 pr-4 py-2 text-sm font-bold hover:bg-mocha hover:text-cream transition-colors"
+                >
+                  <FileCheck2 size={15} className="group-hover:rotate-[-10deg] transition-transform" /> view certificate
+                </button>
+              )}
+            </div>
+            <div>
+              <h3 className="font-display font-bold text-2xl md:text-3xl lowercase leading-tight">{exp.role}</h3>
+              <p className="mt-2 font-semibold text-mocha">{exp.company}</p>
+              <p className="mt-4 text-espresso/75 leading-relaxed text-lg max-w-3xl">{exp.description}</p>
+              <ul className="mt-5 grid md:grid-cols-2 gap-x-8 gap-y-2.5 max-w-3xl">
+                {exp.highlights.map(h => (
+                  <li key={h} className="flex gap-3 text-base leading-snug">
+                    <span className="mt-1 text-mocha">✺</span>{h}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-6 flex flex-wrap gap-1.5">
+                {exp.skills.map(s => (
+                  <span key={s} className="chip bg-espresso/8 border border-espresso/15">{s}</span>
+                ))}
+              </div>
+            </div>
+          </motion.article>
+        ))}
       </div>
+      {proof && <CertModal title={`${proof.role} — internship certificate`} subtitle={proof.company} file={proof.certificate} onClose={() => setProof(null)} />}
     </SectionWrapper>
   )
 }

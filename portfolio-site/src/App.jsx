@@ -3,6 +3,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Loader } from './components/Loader'
 import Landing from './pages/Landing'
 import Portfolio from './pages/Portfolio'
+import RecruiterSummary from './components/RecruiterSummary'
+import { CursorBlob } from './components/Interactive'
 
 const pageVariants = {
   initial: { opacity: 0, y: 24 },
@@ -16,6 +18,8 @@ export default function App() {
 
   return (
     <>
+      <CursorBlob />
+      <RecruiterSummary />
       <AnimatePresence>
         {loading && <Loader onDone={() => setLoading(false)} />}
       </AnimatePresence>

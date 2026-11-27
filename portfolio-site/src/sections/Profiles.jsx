@@ -1,16 +1,16 @@
 import { motion } from 'framer-motion'
 import { SectionWrapper, SectionTitle, fadeUp } from '../components/motion'
 import { PROFILES } from '../data'
-import { Code2, Terminal, Zap } from 'lucide-react'
+import { Code2, Terminal, Zap, ArrowUpRight } from 'lucide-react'
 import { FiLinkedin, FiGithub } from 'react-icons/fi'
 
 const iconMap = { Linkedin: FiLinkedin, Github: FiGithub, Code2, Terminal, Zap }
 
 export default function Profiles() {
   return (
-    <SectionWrapper id="profiles">
-      <SectionTitle>Coding Profiles</SectionTitle>
-      <div className="flex flex-wrap justify-center gap-4 max-w-2xl mx-auto">
+    <SectionWrapper id="profiles" tone="espresso">
+      <SectionTitle eyebrow="08 — online" sub="1300+ problems solved across LeetCode and SkillRack.">profiles</SectionTitle>
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
         {PROFILES.map((p, i) => {
           const Icon = iconMap[p.icon] || Code2
           return (
@@ -21,16 +21,16 @@ export default function Profiles() {
               rel="noopener noreferrer"
               variants={fadeUp}
               custom={i}
-              whileHover={{ y: -6, scale: 1.05 }}
-              className="glass rounded-2xl px-7 py-5 flex flex-col items-center gap-3 min-w-[120px] group border border-[#57CC99]/10 hover:border-[#57CC99]/30 transition-all duration-300"
+              className="tile group rounded-[28px] bg-roast border border-cream/10 hover:bg-butter hover:text-espresso transition-colors p-5 md:p-6 flex flex-col gap-8 min-h-[170px]"
             >
-              <div
-                className="w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 group-hover:scale-110"
-                style={{ background: `${p.color}18`, color: p.color }}
-              >
-                <Icon size={22} />
+              <div className="flex items-center justify-between">
+                <Icon size={26} className="transition-transform duration-500 group-hover:scale-125 group-hover:-rotate-12" />
+                <ArrowUpRight size={18} className="opacity-50 group-hover:opacity-100 group-hover:rotate-45 transition-all" />
               </div>
-              <span className="text-[#80ED99]/60 text-xs font-semibold group-hover:text-white transition-colors">{p.label}</span>
+              <div className="mt-auto">
+                <p className="font-display font-bold text-base lowercase">{p.label}</p>
+                <p className="text-sm opacity-60 mt-1">{p.stat}</p>
+              </div>
             </motion.a>
           )
         })}

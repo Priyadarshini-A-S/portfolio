@@ -2,36 +2,31 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { SectionWrapper, SectionTitle, fadeUp } from '../components/motion'
 import { CERTIFICATIONS } from '../data'
-import { X, Award } from 'lucide-react'
+import { X, ArrowUpRight } from 'lucide-react'
 
-function CertModal({ cert, onClose }) {
+export function CertModal({ title, subtitle, file, onClose, children }) {
   return (
     <AnimatePresence>
       <motion.div
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
         onClick={onClose}
-        className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+        className="fixed inset-0 z-[70] bg-roast/75 backdrop-blur-sm flex items-center justify-center p-4"
       >
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.9 }}
           transition={{ duration: 0.3 }}
           onClick={e => e.stopPropagation()}
-          className="glass-dark rounded-2xl p-5 max-w-2xl w-full relative border border-[#57CC99]/20"
+          className="bg-cream text-espresso rounded-[28px] p-5 md:p-6 max-w-2xl w-full relative max-h-[92vh] overflow-y-auto"
+          role="dialog" aria-modal="true" aria-label={title}
         >
-          <button onClick={onClose} className="absolute top-4 right-4 text-[#80ED99]/50 hover:text-white transition-colors z-10">
-            <X size={18} />
+          <button onClick={onClose} className="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-espresso text-cream flex items-center justify-center" aria-label="Close">
+            <X size={16} />
           </button>
-          <img
-            src={`/certificates/${cert.file}`}
-            alt={cert.title}
-            className="w-full rounded-xl mb-4 object-contain max-h-[70vh]"
-          />
-          <div className="text-center">
-            <p className="text-white font-bold">{cert.title}</p>
-            <p className="text-[#57CC99] text-sm mt-1">{cert.org}</p>
-          </div>
+          {file && <img src={`/certificates/${file}`} alt={title} className="w-full rounded-2xl mb-5 object-contain max-h-[65vh] bg-white" />}
+          <p className="font-display font-bold text-lg lowercase pr-10">{title}</p>
+          <p className="text-sm opacity-65 mt-1">{subtitle}</p>
+          {children}
         </motion.div>
       </motion.div>
     </AnimatePresence>
@@ -41,37 +36,30 @@ function CertModal({ cert, onClose }) {
 export default function Certifications() {
   const [selected, setSelected] = useState(null)
   return (
-    <SectionWrapper id="certifications">
-      <SectionTitle>Certifications</SectionTitle>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+    <SectionWrapper id="certifications" tone="cream">
+      <SectionTitle eyebrow="05 — credentials" sub="Tap any certificate to view it.">certifications</SectionTitle>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {CERTIFICATIONS.map((cert, i) => (
-          <motion.div
+          <motion.button
+            type="button"
             key={cert.id}
             variants={fadeUp}
             custom={i}
-            whileHover={{ y: -5, boxShadow: '0 12px 36px rgba(87,204,153,0.15)' }}
-            onClick={() => setSelected(cert)}
-            className="glass rounded-xl p-5 flex flex-col items-center gap-3 cursor-pointer group border border-[#57CC99]/10 hover:border-[#57CC99]/30 transition-all duration-300 text-center"
+            onClick={() => cert.file && setSelected(cert)}
+            className="tile group text-left rounded-3xl border border-espresso/15 hover:bg-butter hover:border-transparent transition-colors p-5 flex items-center gap-4"
           >
-            <div className="w-14 h-14 rounded-xl bg-white/90 flex items-center justify-center group-hover:bg-white transition-colors overflow-hidden">
-              <img
-                src={`/certificates/${cert.logo}`}
-                alt={cert.org}
-                className="w-10 h-10 object-contain"
-                onError={e => { e.target.style.display = 'none' }}
-              />
+            <div className="w-14 h-14 rounded-2xl bg-white flex items-center justify-center shrink-0 overflow-hidden">
+              <img src={`/certificates/${cert.logo}`} alt="" className="w-10 h-10 object-contain" onError={e => { e.target.style.display = 'none' }} />
             </div>
-            <div>
-              <p className="text-white font-semibold text-xs leading-snug mb-1">{cert.title}</p>
-              <p className="text-[#57CC99]/70 text-[10px] font-medium">{cert.org}</p>
+            <div className="flex-1 min-w-0">
+              <p className="font-bold text-base leading-snug">{cert.title}</p>
+              <p className="text-sm opacity-60 mt-1">{cert.org}</p>
             </div>
-            <p className="text-[#57CC99]/40 text-[10px] group-hover:text-[#57CC99]/70 transition-colors flex items-center gap-1">
-              <Award size={10} /> Click to view
-            </p>
-          </motion.div>
+            <ArrowUpRight size={18} className="shrink-0 opacity-40 group-hover:opacity-100 group-hover:rotate-45 transition-all" />
+          </motion.button>
         ))}
       </div>
-      {selected && <CertModal cert={selected} onClose={() => setSelected(null)} />}
+      {selected && <CertModal title={selected.title} subtitle={selected.org} file={selected.file} onClose={() => setSelected(null)} />}
     </SectionWrapper>
   )
 }

@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { Blob } from './Interactive'
 
 export const fadeUp = {
   hidden: { opacity: 0, y: 36 },
@@ -28,27 +29,50 @@ export const stagger = {
   visible: { transition: { staggerChildren: 0.09 } },
 }
 
-export function SectionWrapper({ children, id, className = '' }) {
+export const TONES = {
+  cream: 'bg-cream text-espresso',
+  espresso: 'bg-espresso text-cream',
+  butter: 'bg-butter text-espresso',
+  sage: 'bg-sage text-espresso',
+  roast: 'bg-roast text-cream',
+}
+
+const BLOBS = {
+  cream: ['bg-butter/60', 'bg-blush/35'],
+  espresso: ['bg-mocha/30', 'bg-sage/10'],
+  butter: ['bg-cream/70', 'bg-blush/30'],
+  sage: ['bg-butter/50', 'bg-cream/50'],
+  roast: ['bg-mocha/25', 'bg-blush/10'],
+}
+
+export function SectionWrapper({ children, id, className = '', tone = 'cream' }) {
+  const [b1, b2] = BLOBS[tone] || BLOBS.cream
   return (
-    <motion.section
-      id={id}
-      className={`section-pad max-w-6xl mx-auto ${className}`}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, amount: 0.1 }}
-      variants={stagger}
-    >
-      {children}
-    </motion.section>
+    <div className="px-2.5 md:px-4 py-1.5 md:py-2">
+      <motion.section
+        id={id}
+        className={`panel grain scroll-mt-20 relative overflow-hidden ${TONES[tone]} ${className}`}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.08 }}
+        variants={stagger}
+      >
+        <Blob color={b1} className="w-[420px] h-[420px] -top-40 -right-32 blur-2xl" />
+        <Blob color={b2} className="w-[320px] h-[320px] -bottom-32 -left-24 blur-2xl" delay={-6} />
+        <div className="max-w-6xl mx-auto px-5 py-16 md:px-12 md:py-24 relative z-10">{children}</div>
+      </motion.section>
+    </div>
   )
 }
 
-export function SectionTitle({ children, sub }) {
+export function SectionTitle({ children, sub, eyebrow }) {
   return (
-    <motion.div variants={fadeUp} className="mb-12 text-center">
-      <h2 className="text-3xl md:text-4xl font-bold gradient-text inline-block mb-2">{children}</h2>
-      <div className="mt-2 mx-auto h-0.5 w-14 rounded-full bg-gradient-to-r from-[#57CC99] to-[#38A3A5]" />
-      {sub && <p className="mt-3 text-[#80ED99]/60 text-sm">{sub}</p>}
+    <motion.div variants={fadeUp} className="mb-12 md:mb-16 grid md:grid-cols-[1fr_auto] gap-4 items-end">
+      <div>
+        {eyebrow && <p className="label opacity-60 mb-4">{eyebrow}</p>}
+        <h2 className="display text-4xl sm:text-5xl md:text-6xl lowercase">{children}<span className="opacity-40">.</span></h2>
+      </div>
+      {sub && <p className="text-base md:text-lg opacity-70 max-w-sm md:text-right">{sub}</p>}
     </motion.div>
   )
 }

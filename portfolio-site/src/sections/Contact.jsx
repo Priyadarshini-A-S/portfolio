@@ -1,54 +1,70 @@
 import { motion } from 'framer-motion'
-import { SectionWrapper, SectionTitle, fadeUp } from '../components/motion'
-import { Phone, Mail } from 'lucide-react'
+import { fadeUp, stagger } from '../components/motion'
+import { Phone, Mail, ArrowUpRight } from 'lucide-react'
 import { FiLinkedin, FiGithub } from 'react-icons/fi'
+import { PERSONAL } from '../data'
 
-const contacts = [
-  { href: 'tel:+917708366315', Icon: Phone, label: 'Phone', value: '+91 77083 66315' },
-  { href: 'mailto:priyadarshini.as2024cse@sece.ac.in', Icon: Mail, label: 'College Email', value: 'priyadarshini.as2024cse@sece.ac.in' },
-  { href: 'mailto:priyad.2k6@gmail.com', Icon: Mail, label: 'Personal Email', value: 'priyad.2k6@gmail.com' },
+const links = [
+  { href: PERSONAL.phoneHref, Icon: Phone, label: 'phone', value: PERSONAL.phone },
+  { href: PERSONAL.linkedin, Icon: FiLinkedin, label: 'linkedin', value: 'priyadarshini-a-s', external: true },
+  { href: PERSONAL.github, Icon: FiGithub, label: 'github', value: 'Priyadarshini-A-S', external: true },
 ]
 
 export default function Contact() {
   return (
-    <SectionWrapper id="contact">
-      <SectionTitle>Get In Touch</SectionTitle>
-      <div className="max-w-2xl mx-auto text-center">
-        <motion.p variants={fadeUp} className="text-[#80ED99]/60 mb-10 leading-relaxed">
-          I'm open to internships, research collaborations, and exciting projects. Feel free to reach out!
-        </motion.p>
-        <div className="grid sm:grid-cols-3 gap-4 mb-8">
-          {contacts.map(({ href, Icon, label, value }, i) => (
-            <motion.a
-              key={href}
-              href={href}
-              variants={fadeUp}
-              custom={i}
-              whileHover={{ y: -4 }}
-              className="glass rounded-xl p-5 flex flex-col items-center gap-3 group border border-[#57CC99]/10 hover:border-[#57CC99]/30 transition-all duration-300"
-            >
-              <div className="w-10 h-10 rounded-xl bg-[#57CC99]/12 flex items-center justify-center group-hover:bg-[#57CC99]/20 transition-colors">
-                <Icon size={17} className="text-[#57CC99]" />
-              </div>
-              <div className="text-center">
-                <p className="text-[#80ED99]/50 text-[10px] font-semibold uppercase tracking-wide mb-1">{label}</p>
-                <p className="text-white text-xs font-medium break-all leading-snug">{value}</p>
-              </div>
-            </motion.a>
-          ))}
+    <div className="px-2.5 md:px-4 py-1.5 md:py-2">
+      <motion.section
+        id="contact"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.15 }}
+        variants={stagger}
+        className="panel grain scroll-mt-20 bg-butter text-espresso overflow-hidden"
+      >
+        <div className="relative z-10 max-w-6xl mx-auto px-5 py-16 md:px-12 md:py-24">
+          <motion.p variants={fadeUp} className="label opacity-60 mb-6">09 — contact</motion.p>
+          <motion.h2 variants={fadeUp} className="display lowercase text-5xl sm:text-6xl md:text-8xl leading-[0.9]">
+            let's build<br />something<br /><span className="text-mocha">intelligent.</span>
+          </motion.h2>
+          <motion.p variants={fadeUp} className="mt-8 max-w-xl text-lg text-espresso/75 leading-relaxed">
+            I'm open to AI/ML engineering internships, research collaborations and projects where models meet real users. The fastest way to reach me is email.
+          </motion.p>
+
+          <motion.a
+            variants={fadeUp}
+            href={`mailto:${PERSONAL.email}`}
+            className="group mt-10 flex flex-wrap items-center justify-between gap-4 rounded-[28px] bg-espresso text-cream p-6 md:p-8 hover:bg-roast transition-colors"
+          >
+            <span className="flex items-center gap-4 min-w-0">
+              <span className="w-12 h-12 rounded-full bg-butter text-espresso flex items-center justify-center shrink-0"><Mail size={20} /></span>
+              <span className="min-w-0">
+                <span className="label text-cream/50 block">email</span>
+                <span className="font-display font-bold text-base sm:text-xl md:text-3xl break-all">{PERSONAL.email}</span>
+              </span>
+            </span>
+            <ArrowUpRight size={28} className="text-butter group-hover:rotate-45 transition-transform" />
+          </motion.a>
+
+          <div className="mt-3 grid sm:grid-cols-3 gap-3">
+            {links.map(({ href, Icon, label, value, external }, i) => (
+              <motion.a
+                key={href}
+                href={href}
+                {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                variants={fadeUp}
+                custom={i}
+                className="tile group rounded-3xl border border-espresso/20 hover:bg-cream p-5 flex items-center gap-4 transition-colors"
+              >
+                <Icon size={20} />
+                <span className="min-w-0">
+                  <span className="label opacity-60 block">{label}</span>
+                  <span className="font-bold text-base break-words">{value}</span>
+                </span>
+              </motion.a>
+            ))}
+          </div>
         </div>
-        <motion.div variants={fadeUp} className="flex justify-center gap-3">
-          {[
-            { href: 'https://www.linkedin.com/in/priyadarshini-a-s-a32a70333/', Icon: FiLinkedin },
-            { href: 'https://github.com/Priyadarshini-A-S', Icon: FiGithub },
-          ].map(({ href, Icon }) => (
-            <a key={href} href={href} target="_blank" rel="noopener noreferrer"
-              className="w-11 h-11 glass rounded-xl flex items-center justify-center text-[#80ED99]/50 hover:text-[#57CC99] hover:bg-[#57CC99]/10 border border-[#57CC99]/10 hover:border-[#57CC99]/30 transition-all">
-              <Icon size={18} />
-            </a>
-          ))}
-        </motion.div>
-      </div>
-    </SectionWrapper>
+      </motion.section>
+    </div>
   )
 }
